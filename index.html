@@ -3,453 +3,242 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Modern Portfolio Website</title>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>Luxury Watches Store - Premium Timepieces</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
+        .fade-in {
+            animation: fadeIn 1s ease-in;
         }
-
-        body {
-            font-family: 'Arial', sans-serif;
-            line-height: 1.6;
-            color: #333;
-            overflow-x: hidden;
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
         }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            z-index: 1000;
-            padding: 1rem 0;
-            transition: all 0.3s ease;
-        }
-
-        nav.scrolled {
-            background: rgba(255, 255, 255, 1);
-            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: #2563eb;
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: #333;
-            font-weight: 500;
-            transition: color 0.3s ease;
-        }
-
-        .nav-links a:hover {
-            color: #2563eb;
-        }
-
-        .hamburger {
-            display: none;
-            flex-direction: column;
-            cursor: pointer;
-        }
-
-        .hamburger span {
-            width: 25px;
-            height: 3px;
-            background: #333;
-            margin: 3px 0;
-            transition: 0.3s;
-        }
-
-        /* Hero Section */
-        .hero {
-            height: 100vh;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            color: white;
-            position: relative;
-            overflow: hidden;
-        }
-
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="white" opacity="0.1"/><circle cx="75" cy="75" r="1.5" fill="white" opacity="0.05"/></pattern></defs><rect width="100%" height="100%" fill="url(%23grain)"/></svg>');
-            pointer-events: none;
-        }
-
-        .hero-content {
-            max-width: 800px;
-            padding: 0 2rem;
-            position: relative;
-            z-index: 2;
-        }
-
-        .hero h1 {
-            font-size: 4rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease;
-        }
-
-        .hero p {
-            font-size: 1.3rem;
-            margin-bottom: 2rem;
-            animation: fadeInUp 1s ease 0.2s both;
-        }
-
-        .cta-button {
-            display: inline-block;
-            background: #ff6b6b;
-            color: white;
-            padding: 1rem 2rem;
-            border-radius: 50px;
-            text-decoration: none;
-            font-weight: bold;
-            transition: all 0.3s ease;
-            animation: fadeInUp 1s ease 0.4s both;
-            box-shadow: 0 10px 30px rgba(255, 107, 107, 0.4);
-        }
-
-        .cta-button:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 15px 40px rgba(255, 107, 107, 0.6);
-        }
-
-        /* Sections */
-        section {
-            padding: 100px 0;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding-left: 2rem;
-            padding-right: 2rem;
-        }
-
-        h2 {
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 4rem;
-            color: #2563eb;
-        }
-
-        /* About Section */
-        .about {
-            background: #f8fafc;
-        }
-
-        .about-content {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: center;
-        }
-
-        .about-text p {
-            font-size: 1.2rem;
-            margin-bottom: 1.5rem;
-            color: #64748b;
-        }
-
-        .about-image {
-            text-align: center;
-        }
-
-        .about-image img {
-            width: 100%;
-            max-width: 400px;
-            border-radius: 20px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.1);
-        }
-
-        /* Services Section */
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .service-card {
-            background: white;
-            padding: 2.5rem;
-            border-radius: 20px;
-            text-align: center;
-            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
-            transition: all 0.3s ease;
-        }
-
-        .service-card:hover {
+        .watch-card:hover {
             transform: translateY(-10px);
-            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
         }
-
-        .service-icon {
-            font-size: 3rem;
-            color: #2563eb;
-            margin-bottom: 1.5rem;
+        .btn-pulse {
+            animation: pulse 2s infinite;
         }
-
-        /* Contact Section */
-        .contact {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            text-align: center;
-        }
-
-        .contact-content {
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .contact h3 {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            opacity: 0.9;
-        }
-
-        .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-
-        .social-links a {
-            color: white;
-            font-size: 1.5rem;
-            transition: transform 0.3s ease;
-        }
-
-        .social-links a:hover {
-            transform: translateY(-5px) scale(1.2);
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-
-        /* Responsive Design */
-        @media (max-width: 768px) {
-            .hamburger {
-                display: flex;
-            }
-
-            .nav-links {
-                position: fixed;
-                top: 70px;
-                left: -100%;
-                width: 100%;
-                height: calc(100vh - 70px);
-                background: white;
-                flex-direction: column;
-                justify-content: flex-start;
-                align-items: center;
-                padding-top: 2rem;
-                transition: left 0.3s ease;
-            }
-
-            .nav-links.active {
-                left: 0;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .about-content {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-
-            section {
-                padding: 60px 0;
-                padding-left: 1rem;
-                padding-right: 1rem;
-            }
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
         }
     </style>
 </head>
-<body>
+<body class="bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white min-h-screen">
+
     <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">Portfolio</div>
-            <ul class="nav-links">
-                <li><a href="#home">Home</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <div class="hamburger">
-                <span></span>
-                <span></span>
-                <span></span>
+    <nav class="fixed top-0 w-full bg-black/80 backdrop-blur-md z-50 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <i class="fas fa-clock text-3xl text-blue-400 mr-3"></i>
+                    <span class="text-2xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                        LUXTIME
+                    </span>
+                </div>
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="hover:text-blue-400 transition-all">Home</a>
+                    <a href="#watches" class="hover:text-blue-400 transition-all">Watches</a>
+                    <a href="#about" class="hover:text-blue-400 transition-all">About</a>
+                    <a href="#contact" class="hover:text-blue-400 transition-all">Contact</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <button id="cartBtn" class="relative p-2 hover:bg-gray-800 rounded-lg transition-all">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cartCount" class="absolute -top-2 -right-2 bg-red-500 text-xs rounded-full w-6 h-6 flex items-center justify-center text-white">0</span>
+                    </button>
+                    <button class="md:hidden p-2 hover:bg-gray-800 rounded-lg">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
             </div>
         </div>
     </nav>
 
     <!-- Hero Section -->
-    <section id="home" class="hero">
-        <div class="hero-content">
-            <h1>Welcome to My Portfolio</h1>
-            <p>I'm a passionate developer creating amazing digital experiences. Let's build something incredible together!</p>
-            <a href="#contact" class="cta-button">Get Started</a>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section id="about" class="about">
-        <h2>About Me</h2>
-        <div class="about-content">
-            <div class="about-text">
-                <p>Hi! I'm a full-stack developer with 5+ years of experience creating beautiful, responsive websites and web applications. I specialize in modern JavaScript frameworks and love turning ideas into reality.</p>
-                <p>When I'm not coding, you'll find me exploring new technologies, contributing to open source, or enjoying a good cup of coffee while planning my next project.</p>
-            </div>
-            <div class="about-image">
-                <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&h=400&fit=crop&crop=face" alt="Profile">
+    <section id="home" class="pt-20 pb-32 bg-gradient-to-r from-black via-purple-900 to-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <div class="fade-in">
+                <h1 class="text-5xl md:text-7xl font-black mb-6 bg-gradient-to-r from-blue-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                    Luxury Watches
+                </h1>
+                <p class="text-xl md:text-2xl mb-12 max-w-3xl mx-auto text-gray-300">
+                    Discover timeless elegance with our premium collection of luxury timepieces. 
+                    Crafted for the discerning collector.
+                </p>
+                <a href="#watches" class="inline-block bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 px-12 py-4 rounded-full text-xl font-bold transform hover:scale-105 transition-all duration-300">
+                    Explore Collection <i class="fas fa-arrow-right ml-2"></i>
+                </a>
             </div>
         </div>
     </section>
 
-    <!-- Services Section -->
-    <section id="services">
-        <h2>My Services</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-code"></i>
+    <!-- Watches Section -->
+    <section id="watches" class="py-24 bg-slate-900/50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center mb-20 fade-in">
+                <h2 class="text-4xl md:text-6xl font-black mb-6 bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                    Our Collection
+                </h2>
+                <p class="text-xl text-gray-400 max-w-2xl mx-auto">
+                    Premium watches starting from $200. Every piece is a masterpiece of craftsmanship.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
+                <!-- Watch 1 -->
+                <div class="watch-card group bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl p-8 cursor-pointer hover:bg-gradient-to-b hover:from-blue-500/10 hover:to-purple-500/10 border border-gray-700 hover:border-blue-500/50 transition-all duration-500 overflow-hidden">
+                    <div class="relative">
+                        <img src="https://images.unsplash.com/photo-1524592094714-0f0654.0f06?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Rolex Submariner" class="w-full h-64 object-cover rounded-2xl group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute top-4 right-4 bg-black/80 text-white px-3 py-1 rounded-full text-sm font-bold">
+                            New Arrival
+                        </div>
+                    </div>
+                    <div class="mt-6">
+                        <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Submariner Pro</h3>
+                        <p class="text-gray-400 mb-4">Automatic movement, 300m water resistant, stainless steel</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-black text-blue-400">$299</span>
+                            <span class="text-sm text-green-400 font-bold">In Stock</span>
+                        </div>
+                        <button onclick="addToCart('Submariner Pro', 299, 'https://images.unsplash.com/photo-1524592094714-0f0654.0f06?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" 
+                                class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-2xl font-bold text-lg transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
                 </div>
-                <h3>Web Development</h3>
-                <p>Custom websites and web applications built with the latest technologies for optimal performance and user experience.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-mobile-alt"></i>
+
+                <!-- Watch 2 -->
+                <div class="watch-card group bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl p-8 cursor-pointer hover:bg-gradient-to-b hover:from-blue-500/10 hover:to-purple-500/10 border border-gray-700 hover:border-blue-500/50 transition-all duration-500 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541781774459-086c708d3b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Omega Speedmaster" class="w-full h-64 object-cover rounded-2xl group-hover:scale-110 transition-transform duration-500">
+                    <div class="mt-6">
+                        <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Speedmaster Moon</h3>
+                        <p class="text-gray-400 mb-4">Chronograph, NASA certified, manual winding</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-black text-blue-400">$450</span>
+                            <span class="text-sm text-green-400 font-bold">Limited</span>
+                        </div>
+                        <button onclick="addToCart('Speedmaster Moon', 450, 'https://images.unsplash.com/photo-1541781774459-086c708d3b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" 
+                                class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-2xl font-bold text-lg transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
                 </div>
-                <h3>Mobile Responsive</h3>
-                <p>Fully responsive designs that look perfect on all devices, from desktops to mobile phones.</p>
-            </div>
-            <div class="service-card">
-                <div class="service-icon">
-                    <i class="fas fa-rocket"></i>
+
+                <!-- Watch 3 -->
+                <div class="watch-card group bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl p-8 cursor-pointer hover:bg-gradient-to-b hover:from-blue-500/10 hover:to-purple-500/10 border border-gray-700 hover:border-blue-500/50 transition-all duration-500 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1543610892-0f4d11d99291?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Patek Philippe" class="w-full h-64 object-cover rounded-2xl group-hover:scale-110 transition-transform duration-500">
+                    <div class="mt-6">
+                        <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Nautilus 5711</h3>
+                        <p class="text-gray-400 mb-4">Automatic, integrated bracelet, sports luxury</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-black text-blue-400">$850</span>
+                            <span class="text-sm text-yellow-400 font-bold">Hot Sale</span>
+                        </div>
+                        <button onclick="addToCart('Nautilus 5711', 850, 'https://images.unsplash.com/photo-1543610892-0f4d11d99291?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" 
+                                class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-2xl font-bold text-lg transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
                 </div>
-                <h3>Performance Optimization</h3>
-                <p>Lightning-fast websites with optimized code, images, and loading times for better SEO and user retention.</p>
+
+                <!-- Watch 4 -->
+                <div class="watch-card group bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl p-8 cursor-pointer hover:bg-gradient-to-b hover:from-blue-500/10 hover:to-purple-500/10 border border-gray-700 hover:border-blue-500/50 transition-all duration-500 overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1541781774459-086c708d3b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Audemars Piguet" class="w-full h-64 object-cover rounded-2xl group-hover:scale-110 transition-transform duration-500">
+                    <div class="mt-6">
+                        <h3 class="text-2xl font-bold mb-2 bg-gradient-to-r from-white to-gray-300 bg-clip-text text-transparent">Royal Oak</h3>
+                        <p class="text-gray-400 mb-4">Iconic octagonal bezel, automatic caliber</p>
+                        <div class="flex items-center justify-between mb-6">
+                            <span class="text-3xl font-black text-blue-400">$1200</span>
+                            <span class="text-sm text-green-400 font-bold">In Stock</span>
+                        </div>
+                        <button onclick="addToCart('Royal Oak', 1200, 'https://images.unsplash.com/photo-1541781774459-086c708d3b1f?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80')" 
+                                class="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700 text-white py-4 rounded-2xl font-bold text-lg transform hover:scale-105 transition-all duration-300">
+                            <i class="fas fa-shopping-cart mr-2"></i>Add to Cart
+                        </button>
+                    </div>
+                </div>
             </div>
         </div>
     </section>
 
-    <!-- Contact Section -->
-    <section id="contact" class="contact">
-        <div class="contact-content">
-            <h2>Let's Work Together</h2>
-            <h3>Ready to bring your vision to life?</h3>
-            <p>Send me a message and let's discuss your project!</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-github"></i></a>
-                <a href="#"><i class="fab fa-linkedin"></i></a>
-                <a href="#"><i class="fab fa-twitter"></i></a>
-                <a href="#"><i class="fas fa-envelope"></i></a>
+    <!-- Cart Modal -->
+    <div id="cartModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden">
+        <div class="max-w-2xl mx-auto mt-20 p-8 bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl border border-gray-700">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black">Shopping Cart</h2>
+                <button onclick="closeCart()" class="text-2xl hover:text-red-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div id="cartItems" class="mb-8 max-h-96 overflow-y-auto space-y-4"></div>
+            <div class="border-t border-gray-700 pt-8">
+                <div class="flex justify-between text-2xl font-bold mb-8">
+                    <span>Total:</span>
+                    <span id="cartTotal" class="text-blue-400">$0</span>
+                </div>
+                <button onclick="showPayment()" class="w-full btn-pulse bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-4 rounded-2xl font-bold text-xl transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-credit-card mr-2"></i>Proceed to Payment
+                </button>
             </div>
         </div>
-    </section>
+    </div>
 
-    <script>
-        // Mobile Navigation Toggle
-        const hamburger = document.querySelector('.hamburger');
-        const navLinks = document.querySelector('.nav-links');
-
-        hamburger.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
-
-        // Close mobile menu when clicking on a link
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
-
-        // Navbar scroll effect
-        window.addEventListener('scroll', () => {
-            const nav = document.querySelector('nav');
-            if (window.scrollY > 50) {
-                nav.classList.add('scrolled');
-            } else {
-                nav.classList.remove('scrolled');
-            }
-        });
-
-        // Smooth scrolling for anchor links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Intersection Observer for animations
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.opacity = '1';
-                    entry.target.style.transform = 'translateY(0)';
-                }
-            });
-        }, observerOptions);
-
-        // Observe service cards
-        document.querySelectorAll('.service-card').forEach(card => {
-            card.style.opacity = '0';
-            card.style.transform = 'translateY(30px)'; 
-            card.style.transition = 'all 0.6s ease';
-            observer.observe(card);
-        });
-    </script>
-</body>
-</html>
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="fixed inset-0 bg-black/90 backdrop-blur-md z-50 hidden">
+        <div class="max-w-2xl mx-auto mt-20 p-8 bg-gradient-to-b from-gray-900 to-gray-800 rounded-3xl border border-gray-700">
+            <div class="flex justify-between items-center mb-8">
+                <h2 class="text-3xl font-black text-green-400">Complete Your Payment</h2>
+                <button onclick="closePayment()" class="text-2xl hover:text-red-400">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div class="text-center mb-12">
+                <div class="bg-gradient-to-r from-green-500 to-emerald-600 p-8 rounded-2xl mx-auto mb-6 max-w-xs">
+                    <i class="fas fa-qrcode text-6xl mb-4 block"></i>
+                    <div class="bg-white/20 backdrop-blur-sm p-6 rounded-xl mx-auto mb-6" style="width: 200px; height: 200px;">
+                        <div class="grid grid-cols-10 gap-1 p-4 bg-black rounded-lg">
+                            <!-- QR Code Pattern (Simplified) -->
+                            <div class="bg-white col-span-2 row-span-2 rounded-sm"></div>
+                            <div class="bg-white col-span-3 row-span-3 rounded-sm"></div>
+                            <div class="bg-white col-span-2 row-span-2 rounded-sm ml-auto"></div>
+                            <!-- Add more QR pattern elements for realism -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="bg-gray-800/50 p-6 rounded-2xl">
+                    <h3 class="text-2xl font-bold mb-4">eSewa Payment</h3>
+                    <div class="space-y-3 text-left">
+                        <div class="flex justify-between">
+                            <span>Phone:</span>
+                            <span class="font-bold text-green-400">9706958952</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Amount:</span>
+                            <span id="paymentAmount" class="font-bold text-2xl text-blue-400">$<span>0</span></span>
+                        </div>
+                        <div class="flex justify-between pt-4 border-t border-gray-600">
+                            <span>Instructions:</span>
+                            <span class="text-sm">Scan QR or send to 9706958952</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 p-4 bg-yellow-500/20 border border-yellow-500/50 rounded-xl">
+                    <p class="text-yellow-100 text-sm">
+                        <i class="fas fa-info-circle mr-2"></i>
+                        After payment, send screenshot to WhatsApp: +977-9706958952 or email: orders@luxtime.com
+                    </p>
+                </div>
+                
+                <button onclick="confirmPayment()" class="w-full mt-8 bg-gradient-to-r from-green-500 to-emerald-600 hover:from-green-600 hover:to-emerald-700 text-white py-4 rounded-2xl font-bold text-xl transform hover:scale-105 transition-all duration-300">
+                    <i class="fas fa-check mr-2"></i>Payment Confirmed
+                </button>
+            </div>
+       
